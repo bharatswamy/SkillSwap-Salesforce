@@ -342,4 +342,125 @@ static void testGetCompletedSessionsForFeedback() {
 }
 
 
+    // Test 5: Get all Active Skill Offerings
+    @IsTest
+    static void testGetActiveSkillOfferings() {
+
+        Skill__c skill = new Skill__c(
+            Name = 'Salesforce Development',
+            Category__c = 'Technology',
+            Active__c = true
+        );
+        insert skill;
+
+        Skill_Offering__c offering = new Skill_Offering__c(
+            Skill__c = skill.Id,
+            Proficiency_Level__c = 'Advanced',
+            Availability__c = 'Weekends',
+            Status__c = 'Active'
+        );
+        insert offering;
+
+        System.Test.startTest();
+
+        List<Skill_Offering__c> results =
+            SkillSwapService.getActiveSkillOfferings();
+
+        System.Test.stopTest();
+
+        System.assertEquals(1, results.size());
+        System.assertEquals(offering.Id, results[0].Id);
+        System.assertEquals('Active', results[0].Status__c);
+    }
+
+
+    // Test 6: Get Active Skill Offerings by Category
+    @IsTest
+    static void testGetActiveSkillOfferingsByCategory() {
+
+        Skill__c techSkill = new Skill__c(
+            Name = 'Apex Development',
+            Category__c = 'Technology',
+            Active__c = true
+        );
+
+        Skill__c designSkill = new Skill__c(
+            Name = 'UI Design',
+            Category__c = 'Design',
+            Active__c = true
+        );
+
+        insert new List<Skill__c>{ techSkill, designSkill };
+
+        Skill_Offering__c techOffering = new Skill_Offering__c(
+            Skill__c = techSkill.Id,
+            Proficiency_Level__c = 'Advanced',
+            Availability__c = 'Weekends',
+            Status__c = 'Active'
+        );
+
+        Skill_Offering__c designOffering = new Skill_Offering__c(
+            Skill__c = designSkill.Id,
+            Proficiency_Level__c = 'Intermediate',
+            Availability__c = 'Evenings',
+            Status__c = 'Active'
+        );
+
+        insert new List<Skill_Offering__c>{
+            techOffering,
+            designOffering
+        };
+
+        System.Test.startTest();
+
+        // Technology category filter
+        List<Skill_Offering__c> techResults =
+            SkillSwapService.getActiveSkillOfferingsByCategory(
+                'Technology'
+            );
+
+        // Blank category should return all active offerings
+        List<Skill_Offering__c> allResults =
+            SkillSwapService.getActiveSkillOfferingsByCategory('');
+
+        System.Test.stopTest();
+
+        System.assertEquals(1, techResults.size());
+        System.assertEquals(2, allResults.size());
+    }
+
+
+    // Test 7: Search Skills using SOSL
+    @IsTest
+    static void testSearchSkills() {
+
+        // Blank search should return an empty list
+        List<Skill__c> blankResults =
+            SkillSwapService.searchSkills('');
+
+        System.assertEquals(0, blankResults.size());
+
+        Skill__c skill = new Skill__c(
+            Name = 'Salesforce Apex',
+            Category__c = 'Technology',
+            Description__c = 'Learn Salesforce development',
+            Active__c = true
+        );
+        insert skill;
+
+        // Provide a predictable SOSL search result
+        System.Test.setFixedSearchResults(new List<Id>{ skill.Id });
+
+        System.Test.startTest();
+
+        List<Skill__c> results =
+            SkillSwapService.searchSkills('Salesforce');
+
+        System.Test.stopTest();
+
+        System.assertEquals(1, results.size());
+        System.assertEquals(skill.Id, results[0].Id);
+        System.assertEquals('Salesforce Apex', results[0].Name);
+    }
+
 }
