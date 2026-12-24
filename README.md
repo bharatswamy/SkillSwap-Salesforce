@@ -1,58 +1,219 @@
-# Salesforce DX Project
+# SkillSwap – Skill Exchange & Mentorship Platform
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+A Salesforce-based platform where users can share their skills, request mentorship, manage learning sessions, and provide feedback.
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+## Project Overview
 
-## Prerequisites
+SkillSwap is a Salesforce portfolio project built to demonstrate practical Salesforce Administration and Development skills.
 
-Before you start, make sure you have:
+The platform enables users to:
+- Browse available skills and skill offerings.
+- Create skill exchange requests.
+- Automatically assign providers.
+- Accept requests and generate mentorship sessions.
+- Track mentorship session progress.
+- Submit feedback after completed sessions.
+- Monitor application activity through reports and dashboards.
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+## Technology Stack
+
+- Salesforce Lightning Experience
+- Salesforce DX
+- Apex
+- SOQL and SOSL
+- Apex Triggers
+- Lightning Web Components (LWC)
+- Record-Triggered Flows
+- Salesforce Security Model
+- Salesforce Reports and Dashboards
+- Salesforce CLI
+- Git and GitHub
+
+## Application Architecture
+
+### Custom Objects
+
+| Object | API Name | Purpose |
+|---|---|---|
+| Skill | `Skill__c` | Stores available skills |
+| Skill Offering | `Skill_Offering__c` | Stores skills offered by users |
+| Exchange Request | `Exchange_Request__c` | Manages mentorship requests |
+| Mentorship Session | `Mentorship_Session__c` | Tracks mentorship sessions |
+| Feedback | `Feedback__c` | Stores session feedback |
+
+### Key Relationships
+
+- Skill Offering → Skill
+- Exchange Request → Skill Offering
+- Mentorship Session → Exchange Request
+- Feedback → Mentorship Session
+- Exchange Request → Requester and Provider (User lookups)
+- Feedback → Reviewer and Reviewee (User lookups)
+
+## Key Features
+
+### 1. Skill Browser
+- Browse active skill offerings.
+- Search skills.
+- Filter by category.
+- Display loading, error, and empty states.
+
+### 2. Exchange Request Management
+- Submit requests for skill offerings.
+- Automatically populate Provider from Skill Offering.
+- Track request statuses.
+- Prevent requester and provider from being the same user.
+
+### 3. Mentorship Session Management
+- Automatically create a session when an Exchange Request is accepted.
+- Automatically update session status based on scheduled start and end times.
+- Calculate session duration using a formula field.
+
+### 4. Feedback Management
+- Submit feedback for completed sessions.
+- Validate ratings between 1 and 5.
+- Prevent reviewer and reviewee from being the same user.
+
+## Lightning Web Components
+
+Five custom LWC components were developed:
+
+| Component | Description |
+|---|---|
+| `skillBrowser` | Browse, search and filter skill offerings |
+| `exchangeRequestForm` | Submit skill exchange requests |
+| `myExchangeRequests` | View current user's exchange requests |
+| `myMentorshipSessions` | View relevant mentorship sessions |
+| `feedbackForm` | Submit mentorship feedback |
+
+## Apex Development
+
+The project includes:
+
+- `SkillSwapService` – Business data retrieval using SOQL and SOSL.
+- `ExchangeRequestTrigger` – Handles Exchange Request events.
+- `ExchangeRequestTriggerHandler` – Handles request sharing and automatic session creation.
+- `MentorshipSessionTrigger` – Handles mentorship session sharing.
+- `FeedbackTrigger` – Handles feedback sharing.
+- `SkillSwapSharingService` – Manages participant record sharing.
+
+Apex uses sharing-aware design and user-mode queries where appropriate.
+
+## Automation – Salesforce Flows
+
+Three record-triggered Flows:
+
+1. **Populate Provider from Skill Offering**
+   - Automatically populates Provider when an Exchange Request is created.
+
+2. **Exchange Request Status Automation**
+   - Updates related sessions when an Exchange Request is cancelled or completed.
+
+3. **Mentorship Session Automation**
+   - Updates session status based on scheduled start and end times.
+
+## Security Implementation
+
+- Private organization-wide defaults for Exchange Requests, Mentorship Sessions and Feedback.
+- Public Read Only internal access for Skills and Skill Offerings.
+- Custom Permission Set: `SkillSwap User Access`.
+- Object-level permissions and field-level security.
+- Apex sharing service for participant access.
+- Profile-level restrictions verified with a non-administrator user.
+
+## Reports and Dashboard
+
+Four reports were created:
+
+1. SkillSwap - Skill Offering Overview
+2. SkillSwap - Exchange Request Status
+3. SkillSwap - Mentorship Session Overview
+4. SkillSwap - Feedback & Rating Overview
+
+Dashboard: **SkillSwap Admin Dashboard**
+
+## Testing Results
+
+Latest full local test run:
+
+- Tests executed: 15
+- Passed: 15
+- Failed: 0
+- Org-wide Apex code coverage: 96%
+
+Core Apex classes and triggers have been tested.
+
+The application was also tested using a non-administrator user and through the end-to-end business workflow.
+
+## End-to-End Workflow
+
+1. User browses available skills.
+2. User submits an Exchange Request.
+3. Provider is populated automatically.
+4. Provider accepts the request.
+5. Mentorship Session is automatically created.
+6. Session status changes to In Progress and then Completed.
+7. User submits feedback.
+8. Reports and dashboard display application data.
 
 ## Project Structure
 
-Your DX project follows this structure:
+```text
+SkillSwap/
+├── force-app/
+│   └── main/
+│       └── default/
+│           ├── applications/
+│           ├── classes/
+│           ├── flexipages/
+│           ├── flows/
+│           ├── layouts/
+│           ├── lwc/
+│           ├── objects/
+│           ├── permissionsets/
+│           ├── tabs/
+│           └── triggers/
+├── manifest/
+│   └── package.xml
+├── .gitignore
+├── sfdx-project.json
+└── README.md
+```
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+## Setup and Development
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+### Prerequisites
+- Salesforce CLI
+- VS Code
+- Salesforce Extension Pack
+- Salesforce Developer Edition org
+- Git
 
-## Get Started
+### Authorize Salesforce Org
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+```bash
+sf org login web
+```
 
-## Common Salesforce CLI Commands
+### Check Authorized Orgs
 
-Here are common CLI commands that you'll use the most:
+```bash
+sf org list
+```
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+### Deploy Source
 
-## Use Agentforce Vibes to Build Lightning Apps
+```bash
+sf project deploy start --source-dir force-app/main/default --target-org YOUR_ORG_ALIAS
+```
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+### Run Apex Tests
 
-## Additional Resources
+```bash
+sf apex run test --test-level RunLocalTests --code-coverage --target-org YOUR_ORG_ALIAS --wait 30
+```
 
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+### Validate Deployment Without Deploying
 
+```bash
+sf project deploy start --source-dir force
