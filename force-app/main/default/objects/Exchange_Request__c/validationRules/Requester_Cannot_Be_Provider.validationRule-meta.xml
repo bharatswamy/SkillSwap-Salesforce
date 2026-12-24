@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requester_Cannot_Be_Provider</fullName>
+    <active>true</active>
+    <description>The requester and the provider must be different users</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Requester__c)),
+    NOT(ISBLANK(Provider__c)),
+    Requester__c = Provider__c
+)</errorConditionFormula>
+    <errorDisplayField>Requester__c</errorDisplayField>
+    <errorMessage>You cannot request your own skill offering. Requester and Provider must be different users.</errorMessage>
+</ValidationRule>

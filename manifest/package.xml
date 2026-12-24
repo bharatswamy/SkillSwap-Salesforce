@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <types>
+        <members>Skill__c</members>
+        <members>Skill_Offering__c</members>
+        <members>Exchange_Request__c</members>
+        <members>Mentorship_Session__c</members>
+        <members>Feedback__c</members>
+        <name>CustomObject</name>
+    </types>
+
+    <types>
+        <members>Populate_Provider_from_Skill_Offering</members>
+        <members>Check_Exchange_Request_Status</members>
+        <members>Mentorship_Session_Automation</members>
+        <name>Flow</name>
+    </types>
+
+    <types>
+        <members>SkillSwap_User_Access</members>
+        <name>PermissionSet</name>
+    </types>
+
+    <types>
+        <members>SkillSwap</members>
+        <name>CustomApplication</name>
+    </types>
+
+    <types>
+        <members>Mentorship_Session_Record_Page</members>
+        <members>Exchange_Request_Record_Page</members>
+        <members>Skill_Offering_Record_Page_10</members>
+        <members>Skill_Record_Page</members>
+        <members>Feedback_Record_Page</members>
+        <members>SkillSwap_UtilityBar</members>
+        <name>FlexiPage</name>
+    </types>
+
+    <types>
+        <members>Skill__c-Skill Layout</members>
+        <members>Skill_Offering__c-Skill Offering Layout</members>
+        <members>Exchange_Request__c-Exchange Request Layout</members>
+        <members>Mentorship_Session__c-Mentorship Session Layout</members>
+        <members>Feedback__c-Feedback Layout</members>
+        <name>Layout</name>
+    </types>
+
+    <types>
+        <members>Skill__c</members>
+        <members>Skill_Offering__c</members>
+        <members>Exchange_Request__c</members>
+        <members>Mentorship_Session__c</members>
+        <members>Feedback__c</members>
+        <name>CustomTab</name>
+    </types>
+
+    <version>68.0</version>
+</Package>

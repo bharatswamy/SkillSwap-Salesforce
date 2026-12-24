@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Provider__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>User who provides the requested skill.</description>
+    <label>Provider</label>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Exchange_Requests1</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>
