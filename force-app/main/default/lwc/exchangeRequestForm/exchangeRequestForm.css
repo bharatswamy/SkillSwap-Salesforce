@@ -1,0 +1,12 @@
+
+:host {
+    display: block;
+}
+
+lightning-card {
+    border-radius: 8px;
+}
+
+lightning-button {
+    display: block;
+}

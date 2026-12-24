@@ -1,0 +1,85 @@
+
+<template>
+    <lightning-card title="Explore Skills" icon-name="standard:skill_entity">
+        <div class="slds-p-around_medium">
+
+            <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-input
+                        type="search"
+                        label="Search Skills"
+                        placeholder="Search by skill or provider..."
+                        onchange={handleSearch}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-combobox
+                        label="Filter by Category"
+                        value={selectedCategory}
+                        options={categoryOptions}
+                        onchange={handleCategoryChange}>
+                    </lightning-combobox>
+                </div>
+            </div>
+
+            <template if:true={isLoading}>
+                <div class="slds-align_absolute-center slds-p-around_large">
+                    <lightning-spinner
+                        alternative-text="Loading skills">
+                    </lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="slds-text-color_error slds-p-around_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template if:true={hasOfferings}>
+                <div class="slds-grid slds-wrap slds-gutters slds-m-top_medium">
+                    <template for:each={filteredOfferings} for:item="offering">
+                        <div
+                            key={offering.id}
+                            class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3 slds-m-bottom_medium">
+
+                            <article class="skill-card slds-box slds-theme_default">
+                                <h2 class="slds-text-heading_medium slds-m-bottom_small">
+                                    {offering.skillName}
+                                </h2>
+
+                                <p>
+                                    <strong>Category:</strong>
+                                    {offering.category}
+                                </p>
+
+                                <p>
+                                    <strong>Level:</strong>
+                                    {offering.proficiency}
+                                </p>
+
+                                <p>
+                                    <strong>Provider:</strong>
+                                    {offering.providerName}
+                                </p>
+
+                                <p class="slds-m-top_small">
+                                    <strong>Availability:</strong>
+                                    {offering.availability}
+                                </p>
+                            </article>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <template if:true={showNoResults}>
+                <div class="slds-align_absolute-center slds-p-around_large">
+                    No matching skill offerings found.
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

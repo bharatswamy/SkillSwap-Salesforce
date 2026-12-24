@@ -1,0 +1,93 @@
+
+<template>
+    <lightning-card
+        title="Submit Mentorship Feedback"
+        icon-name="standard:feedback">
+
+        <div class="slds-p-around_medium">
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading sessions">
+                </lightning-spinner>
+            </template>
+
+            <template lwc:elseif={errorMessage}>
+                <div class="slds-text-color_error">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template lwc:else>
+
+                <template lwc:if={hasSessions}>
+
+                    <lightning-combobox
+                        name="session"
+                        label="Select Completed Mentorship Session"
+                        value={selectedSessionId}
+                        options={sessionOptions}
+                        placeholder="Select a session"
+                        onchange={handleSessionChange}
+                        required>
+                    </lightning-combobox>
+
+                    <lightning-combobox
+                        name="rating"
+                        label="Rating"
+                        value={rating}
+                        options={ratingOptions}
+                        placeholder="Select rating"
+                        onchange={handleRatingChange}
+                        required
+                        class="slds-m-top_medium">
+                    </lightning-combobox>
+
+                    <lightning-textarea
+                        name="comments"
+                        label="Feedback Comments"
+                        value={comments}
+                        placeholder="Share your mentorship experience..."
+                        onchange={handleCommentsChange}
+                        required
+                        class="slds-m-top_medium">
+                    </lightning-textarea>
+
+                    <div class="slds-m-top_medium">
+                        <lightning-button
+                            label="Submit Feedback"
+                            variant="brand"
+                            onclick={handleSubmit}
+                            disabled={isSubmitting}>
+                        </lightning-button>
+                    </div>
+
+                    <template lwc:if={successMessage}>
+                        <div class="success-message slds-m-top_medium">
+                            {successMessage}
+                        </div>
+                    </template>
+
+                </template>
+
+                <template lwc:else>
+                    <div class="empty-state">
+                        <lightning-icon
+                            icon-name="utility:success"
+                            size="large">
+                        </lightning-icon>
+
+                        <h3>No Sessions Available for Feedback</h3>
+
+                        <p>
+                            Completed sessions that have not
+                            been reviewed will appear here.
+                        </p>
+                    </div>
+                </template>
+
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

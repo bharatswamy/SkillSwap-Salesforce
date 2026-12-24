@@ -1,0 +1,152 @@
+
+<template>
+    <lightning-card
+        title="My Mentorship Sessions"
+        icon-name="standard:event">
+
+        <div slot="actions">
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                alternative-text="Refresh Sessions"
+                title="Refresh Sessions"
+                onclick={handleRefresh}>
+            </lightning-button-icon>
+        </div>
+
+        <div class="slds-p-around_medium">
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading sessions">
+                </lightning-spinner>
+            </template>
+
+            <template lwc:elseif={errorMessage}>
+                <div class="slds-text-color_error">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template lwc:elseif={hasSessions}>
+
+                <template
+                    for:each={sessions}
+                    for:item="session">
+
+                    <div
+                        key={session.id}
+                        class="session-card slds-m-bottom_medium">
+
+                        <div class="session-header">
+
+                            <div>
+                                <h3 class="session-title">
+                                    {session.skillName}
+                                </h3>
+
+                                <p class="session-number">
+                                    Session: {session.sessionNumber}
+                                </p>
+                            </div>
+
+                            <span class={session.statusClass}>
+                                {session.status}
+                            </span>
+
+                        </div>
+
+                        <div class="session-details">
+
+                            <p>
+                                <strong>Exchange Request:</strong>
+                                {session.requestNumber}
+                            </p>
+
+                            <p>
+                                <strong>Requester:</strong>
+                                {session.requesterName}
+                            </p>
+
+                            <p>
+                                <strong>Provider:</strong>
+                                {session.providerName}
+                            </p>
+
+                            <p>
+                                <strong>Start Date:</strong>
+
+                                <template lwc:if={session.startDate}>
+                                    <lightning-formatted-date-time
+                                        value={session.startDate}
+                                        year="numeric"
+                                        month="short"
+                                        day="2-digit"
+                                        hour="2-digit"
+                                        minute="2-digit">
+                                    </lightning-formatted-date-time>
+                                </template>
+
+                                <template lwc:else>
+                                    Not Scheduled
+                                </template>
+                            </p>
+
+                            <p>
+                                <strong>End Date:</strong>
+
+                                <template lwc:if={session.endDate}>
+                                    <lightning-formatted-date-time
+                                        value={session.endDate}
+                                        year="numeric"
+                                        month="short"
+                                        day="2-digit"
+                                        hour="2-digit"
+                                        minute="2-digit">
+                                    </lightning-formatted-date-time>
+                                </template>
+
+                                <template lwc:else>
+                                    Not Available
+                                </template>
+                            </p>
+
+                            <p>
+                                <strong>Duration:</strong>
+
+                                <lightning-formatted-number
+                                    value={session.duration}
+                                    maximum-fraction-digits="2">
+                                </lightning-formatted-number>
+                                hours
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </template>
+
+            </template>
+
+            <template lwc:else>
+                <div class="empty-state">
+
+                    <lightning-icon
+                        icon-name="utility:event"
+                        size="large">
+                    </lightning-icon>
+
+                    <h3>No Mentorship Sessions Found</h3>
+
+                    <p>
+                        Your mentorship sessions will appear here
+                        once they are scheduled.
+                    </p>
+
+                </div>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

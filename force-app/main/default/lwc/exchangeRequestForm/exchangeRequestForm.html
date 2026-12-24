@@ -1,0 +1,58 @@
+
+<template>
+    <lightning-card
+        title="Request a Skill Exchange"
+        icon-name="standard:service_request">
+
+        <div class="slds-p-around_medium">
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading offerings">
+                </lightning-spinner>
+            </template>
+
+            <template lwc:elseif={errorMessage}>
+                <div class="slds-text-color_error">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template lwc:elseif={hasOfferings}>
+                <lightning-combobox
+                    name="skillOffering"
+                    label="Select Skill Offering"
+                    placeholder="Choose an active skill offering"
+                    options={offeringOptions}
+                    value={selectedOffering}
+                    onchange={handleOfferingChange}
+                    required>
+                </lightning-combobox>
+
+                <lightning-textarea
+                    class="slds-m-top_medium"
+                    name="requestMessage"
+                    label="Request Message"
+                    placeholder="Explain what you want to learn..."
+                    value={requestMessage}
+                    onchange={handleMessageChange}
+                    required>
+                </lightning-textarea>
+
+                <div class="slds-m-top_large">
+                    <lightning-button
+                        label="Submit Request"
+                        variant="brand"
+                        onclick={handleSubmit}
+                        disabled={isSubmitDisabled}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template lwc:else>
+                <p>No active skill offerings are available.</p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

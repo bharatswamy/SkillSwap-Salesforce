@@ -1,0 +1,114 @@
+
+<template>
+    <lightning-card
+        title="My Exchange Requests"
+        icon-name="standard:service_request">
+
+        <div slot="actions">
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                alternative-text="Refresh Requests"
+                title="Refresh Requests"
+                onclick={handleRefresh}>
+            </lightning-button-icon>
+        </div>
+
+        <div class="slds-p-around_medium">
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading requests">
+                </lightning-spinner>
+            </template>
+
+            <template lwc:elseif={errorMessage}>
+                <div class="slds-text-color_error">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template lwc:elseif={hasRequests}>
+
+                <template for:each={requests} for:item="request">
+
+                    <div
+                        key={request.id}
+                        class="request-card slds-m-bottom_medium">
+
+                        <div class="request-header">
+
+                            <div>
+                                <h3 class="request-title">
+                                    {request.skillName}
+                                </h3>
+
+                                <p class="request-number">
+                                    Request: {request.requestNumber}
+                                </p>
+                            </div>
+
+                            <span class={request.statusClass}>
+                                {request.status}
+                            </span>
+
+                        </div>
+
+                        <div class="request-details">
+
+                            <p>
+                                <strong>Provider:</strong>
+                                {request.providerName}
+                            </p>
+
+                            <p>
+                                <strong>Requested Date:</strong>
+
+                                <template lwc:if={request.requestedDate}>
+                                    <lightning-formatted-date-time
+                                        value={request.requestedDate}
+                                        year="numeric"
+                                        month="short"
+                                        day="2-digit"
+                                        hour="2-digit"
+                                        minute="2-digit">
+                                    </lightning-formatted-date-time>
+                                </template>
+
+                                <template lwc:else>
+                                    Not Available
+                                </template>
+                            </p>
+
+                            <p>
+                                <strong>Message:</strong>
+                                {request.message}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </template>
+
+            </template>
+
+            <template lwc:else>
+                <div class="empty-state">
+                    <lightning-icon
+                        icon-name="utility:inbox"
+                        size="large">
+                    </lightning-icon>
+
+                    <h3>No Exchange Requests Found</h3>
+
+                    <p>
+                        Your submitted skill exchange requests
+                        will appear here.
+                    </p>
+                </div>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

@@ -1,0 +1,10 @@
+
+.skill-card {
+    min-height: 190px;
+    border-radius: 8px;
+    transition: box-shadow 0.2s ease;
+}
+
+.skill-card:hover {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}

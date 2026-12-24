@@ -1,0 +1,27 @@
+
+:host {
+    display: block;
+}
+
+.success-message {
+    padding: 12px;
+    border-radius: 6px;
+    background: #dff6e5;
+    color: #176b35;
+    font-weight: 600;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 30px 15px;
+    color: #706e6b;
+}
+
+.empty-state h3 {
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.empty-state p {
+    margin-top: 8px;
+}
