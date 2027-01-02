@@ -1,0 +1,43 @@
+name: SkillSwap Salesforce CI
+
+on:
+  push:
+    branches:
+      - main
+      - "devops/**"
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Salesforce Metadata
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Salesforce CLI
+        uses: salesforcecli/setup-sf@v1
+
+      - name: Authenticate Salesforce Org
+        run: |
+          printf '%s' "$SFDX_AUTH_URL" | sf org login sfdx-url --sfdx-url-stdin --alias ci-org
+        env:
+          SFDX_AUTH_URL: ${{ secrets.SFDX_AUTH_URL }}
+
+      - name: Validate Metadata and Run Apex Tests
+        run: |
+          sf project deploy start \
+            --source-dir force-app/main/default \
+            --target-org ci-org \
+            --dry-run \
+            --test-level RunLocalTests \
+            --wait 30
