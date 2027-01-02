@@ -36,7 +36,7 @@ jobs:
 
       - name: Authenticate Salesforce Org
         run: |
-          printf '%s' "$SFDX_AUTH_URL" | sf org login sfdx-url --sfdx-url-stdin --alias ci-org
+          printf '%s' "$SFDX_AUTH_URL" | sf org login sfdx-url --sfdx-url-stdin - --alias ci-org
         env:
           SFDX_AUTH_URL: ${{ secrets.SFDX_AUTH_URL }}
 
