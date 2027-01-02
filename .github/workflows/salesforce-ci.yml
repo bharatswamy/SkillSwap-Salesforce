@@ -24,8 +24,15 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Install Salesforce CLI
-        uses: salesforcecli/setup-sf@v1
+        run: |
+          npm install --global @salesforce/cli
+          sf --version
 
       - name: Authenticate Salesforce Org
         run: |
